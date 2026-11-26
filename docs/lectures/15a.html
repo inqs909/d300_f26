@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../img/logo.png" rel="icon" type="image/png">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/quarto-contrib/jquery-3.6.3/jquery-3.6.3.min.js"></script>
+<script src="../site_libs/quarto-contrib/code-fullscreen-1.0.0/code-fullscreen.js" defer="true"></script>
+<link href="../site_libs/quarto-contrib/code-fullscreen-1.0.0/code-fullscreen.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/reveal-auto-agenda-0.0.3/reveal-auto-agenda.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <title>Data 300 – Big Data</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-790353dee5d6eee0f058cafec333de0b.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-pointer/pointer.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Big Data</h1>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="what-is-big-data" class="title-slide slide level1 agenda-slide center">
+<h1>What is Big Data?</h1>
+<div class="agenda">
+<ul>
+<li><div class="agenda-active">
+<p>What is Big Data?</p>
+</div></li>
+</ul>
+</div>
+</section>
+<section id="what-is-big-data-1" class="slide level2">
+<h2>What is Big Data?</h2>
+<p><strong>Big Data exceeds the practical limits of a conventional workflow.</strong></p>
+<ul>
+<li>The limits may involve memory, time, cost, or complexity.</li>
+<li>“Big” depends on the task and available hardware.</li>
+<li>There is no universal row-count or file-size threshold.</li>
+</ul>
+<aside class="notes">
+<p>Treat this as a working definition rather than a fixed numerical standard. A laptop processing a large text archive faces different limits from a server computing a few summary statistics. The same table can be manageable for a count but expensive for repeated sorting, a many-to-many join, or a model that constructs pairwise distances. A practical assessment includes the size of the raw input, the size of intermediate results, and the deadline for producing an answer. Big Data is therefore a property of a workload in context, not just a file.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-five-vs" class="slide level2">
+<h2>The five Vs</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Volume</strong></td>
+<td>Amount of data</td>
+<td>Years of transactions</td>
+</tr>
+<tr class="even">
+<td><strong>Velocity</strong></td>
+<td>Arrival and response speed</td>
+<td>Live sensor readings</td>
+</tr>
+<tr class="odd">
+<td><strong>Variety</strong></td>
+<td>Different structures</td>
+<td>Tables, JSON, images</td>
+</tr>
+<tr class="even">
+<td><strong>Veracity</strong></td>
+<td>Reliability</td>
+<td>Missing or duplicated events</td>
+</tr>
+<tr class="odd">
+<td><strong>Value</strong></td>
+<td>Usefulness</td>
+<td>A decision the data can support</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>The Vs are a teaching framework, and different sources use different numbers of Vs. The original three emphasize volume, velocity, and variety. Veracity and value help connect the engineering problem to analysis. A system might handle the storage volume but fail to deliver results quickly enough. Another might ingest many formats while combining incompatible definitions. Value asks whether collecting and processing the data serves a concrete purpose. More collection can increase cost and privacy exposure without improving a decision. The dimensions can overlap, so avoid treating them as independent categories.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-running-example-retail-sales" class="slide level2">
+<h2>A running example: retail sales</h2>
+<p><strong>Question:</strong> How much revenue did each region generate in 2025?</p>
+<ul>
+<li>Sales arrive from many stores over several years.</li>
+<li>Raw exports contain more fields than this question needs.</li>
+<li>The answer has only one row per region.</li>
+</ul>
+<p><strong>A large input can produce a small result.</strong></p>
+<aside class="notes">
+<p>Imagine a retailer collecting transaction exports every day. The full archive includes customer details, product descriptions, device logs, and records from many years. Regional annual revenue only needs the sale date, region, and amount. This illustrates why transferring the complete archive into a notebook can be unnecessary. Later examples use a small synthetic sales file with the same structure. Revenue here means the sum of recorded transaction amounts in the selected year. A real project would first agree on the treatment of refunds, taxes, cancellations, and currencies.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="problems-with-traditional-approaches" class="slide level2">
+<h2>Problems with traditional approaches</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Familiar approach</th>
+<th>What becomes expensive</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Open everything in a spreadsheet</td>
+<td>Capacity and manual maintenance</td>
+</tr>
+<tr class="even">
+<td>Load every file into a data frame</td>
+<td>RAM and temporary objects</td>
+</tr>
+<tr class="odd">
+<td>Repeatedly scan text files</td>
+<td>Parsing and disk reads</td>
+</tr>
+<tr class="even">
+<td>Run work sequentially</td>
+<td>Long completion times</td>
+</tr>
+<tr class="odd">
+<td>Copy data between tools</td>
+<td>Transfer time and inconsistent versions</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>These are limitations of common workflows, not a claim that older tools cannot scale. A well-designed relational database can already process substantial datasets using indexes, query optimization, and disk-backed execution. Problems arise when a workflow assumes that every record must be local and immediately available in a single object. Manual edits also become hard to audit as files multiply. Before replacing tools, locate the actual bottleneck: memory, storage throughput, computation, network transfer, or coordination between people and systems.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="file-size-is-not-memory-use" class="slide level2">
+<h2>File size is not memory use</h2>
+<ul>
+<li>Compressed files expand during reading.</li>
+<li>Strings, indexes, and objects add overhead.</li>
+<li>Joins and transformations create intermediate results.</li>
+<li>Other programs also need memory.</li>
+</ul>
+<p><strong>A file smaller than RAM can still exhaust RAM.</strong></p>
+<aside class="notes">
+<p>For an illustrative lower bound, 100 million rows with ten 64-bit numeric values require about eight billion bytes just for the numeric values. That is approximately 8 GB in decimal units or 7.45 GiB. This excludes indexes, object metadata, missing-value representations, string storage, and temporary arrays. A compressed file can be much smaller than this representation. A join can create more rows than either input, especially when keys repeat on both sides. There is no dependable universal multiplier from file size to memory use. Measure the actual representation and leave room for peak working memory.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="solutions-target-specific-bottlenecks" class="slide level2">
+<h2>Solutions target specific bottlenecks</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Useful response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Too much data read</td>
+<td>Select columns and filter early</td>
+</tr>
+<tr class="even">
+<td>Repeated text parsing</td>
+<td>Store typed data in Parquet</td>
+</tr>
+<tr class="odd">
+<td>Working set exceeds RAM</td>
+<td>Process batches or spill to disk</td>
+</tr>
+<tr class="even">
+<td>One machine takes too long</td>
+<td>Parallelize or distribute suitable work</td>
+</tr>
+<tr class="odd">
+<td>Raw data moves repeatedly</td>
+<td>Run queries near the storage</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>These responses often work together. For example, a DuckDB query can read selected Parquet columns, filter records, aggregate them, and return a small result. Parquet alone does not execute queries, and adding RAM does not fix biased data. Start by reducing unnecessary work, then measure the remaining limits. A cluster adds scheduling, network traffic, and administration, so distributing a small query can make it slower. Querying near storage can mean a local engine reading local files or a remote warehouse doing the computation where the data already resides.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-big-data-processing-workflow" class="slide level2 scrollable">
+<h2>A Big Data processing workflow</h2>
+<ol type="1">
+<li><strong>Define</strong> the question, unit of observation, and result.</li>
+<li><strong>Ingest</strong> data and preserve a traceable raw copy.</li>
+<li><strong>Validate</strong> types, keys, ranges, and missing values.</li>
+<li><strong>Organize</strong> storage for expected queries.</li>
+<li><strong>Process</strong> using suitable resources.</li>
+<li><strong>Analyze and monitor</strong> results and data changes.</li>
+</ol>
+<aside class="notes">
+<p>This is an iterative workflow. Validation can reveal a problem that requires revisiting ingestion or the question itself. Preserving a raw copy means maintaining an authorized, governed source that allows investigation and reproducibility. It does not mean retaining all sensitive data forever. Define identifiers and timestamps before combining sources. Save cleaned outputs separately from raw inputs and record transformations. Monitoring matters when a pipeline repeats: new files may change schema, arrive late, or contain different values. The final result should carry enough provenance to explain how it was produced.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="different-tools-play-different-roles" class="slide level2">
+<h2>Different tools play different roles</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Examples</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Storage format</td>
+<td>Parquet, CSV</td>
+<td>Represent data in files</td>
+</tr>
+<tr class="even">
+<td>Storage location</td>
+<td>Local disk, object storage</td>
+<td>Hold the files</td>
+</tr>
+<tr class="odd">
+<td>Processing engine</td>
+<td>DuckDB, Spark</td>
+<td>Execute operations</td>
+</tr>
+<tr class="even">
+<td>Memory format and libraries</td>
+<td>Apache Arrow</td>
+<td>Share and process columnar data</td>
+</tr>
+<tr class="odd">
+<td>Programming interface</td>
+<td>R, Python, SQL</td>
+<td>Express the analysis</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>These roles can overlap, but the distinctions prevent common misconceptions. A Parquet file is a storage representation rather than a database server. DuckDB is an engine that can query Parquet directly. Arrow includes an in-memory format and libraries, with dataset interfaces that also work with files. Python and R can act as clients that send instructions to an engine. The data does not have to become one giant local data frame. Object storage holds objects such as files and usually needs another system to query them.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="parquet-compared-with-csv" class="slide level2">
+<h2>Parquet compared with CSV</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>CSV</th>
+<th>Parquet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Representation</td>
+<td>Delimited text records</td>
+<td>Binary, column-oriented</td>
+</tr>
+<tr class="even">
+<td>Types</td>
+<td>Interpreted when reading</td>
+<td>Stored in a schema</td>
+</tr>
+<tr class="odd">
+<td>Compression</td>
+<td>Optional file compression</td>
+<td>Column encodings and compression</td>
+</tr>
+<tr class="even">
+<td>Analytical reads</td>
+<td>Often parse much of the text</td>
+<td>Read selected column chunks</td>
+</tr>
+<tr class="odd">
+<td>Manual inspection</td>
+<td>Easy with a text editor</td>
+<td>Requires a reader</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>CSV is useful for simple interchange and inspection. Parquet suits repeated analytical reads, particularly when queries use only a subset of columns. A Parquet file contains row groups, with separate column chunks inside each group. Column encodings can exploit repeated or similar values, and compression can reduce storage and transfer. These advantages depend on the data, writer settings, and reader. Avoid promising a fixed compression ratio or speedup. Parquet also supports nested types, though this lecture focuses on rectangular sales data. Updating individual records generally calls for a database or an additional table-management layer.</p>
+<p>Sources: <a href="https://parquet.apache.org/docs/overview/">Parquet overview</a> and <a href="https://parquet.apache.org/docs/file-format/">file format</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="column-selection-reduces-reading" class="slide level2">
+<h2>Column selection reduces reading</h2>
+
+<img data-src="assets/column_selection.svg" width="1050" class="r-stretch quarto-figure-center"><p class="caption">Schematic of a sales table with date, region, amount, and description columns. The revenue query reads date, region, and amount while skipping the description column.</p><p><strong>Projection pushdown:</strong> the reader requests only needed columns.</p>
+<aside class="notes">
+<p>The diagram shows a logical selection, not a byte-level picture of a Parquet file. A query that filters by date and groups by region needs those columns even when its final output displays only region and revenue. Product descriptions can stay unread. Pushdown means passing the selection to the reader so the unnecessary columns are avoided at the source. Selecting columns after loading an entire data frame cannot undo the earlier reads or allocations. The benefit tends to be greater for wide datasets when only a few columns are required.</p>
+<p>Source: <a href="https://duckdb.org/docs/stable/data/parquet/overview#partial-reading">DuckDB partial Parquet reading</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="filters-can-skip-files-and-row-groups" class="slide level2">
+<h2>Filters can skip files and row groups</h2>
+<ul>
+<li><strong>Partition pruning:</strong> skip folders such as <code>year=2024</code>.</li>
+<li><strong>Statistics-based skipping:</strong> reject row groups outside a date range.</li>
+<li><strong>Filtering:</strong> check qualifying records in the remaining data.</li>
+<li>Useful layout depends on the queries people run.</li>
+</ul>
+<aside class="notes">
+<p>Suppose files live under sales/year=2024/ and sales/year=2025/. A compatible reader can infer year from these paths and skip 2024 when the query explicitly selects year 2025. Inside a file, date minimum and maximum statistics may show that a row group cannot match a filter. Reading those statistics is cheaper than reading all its values. Pushdown does not guarantee that only matching rows are read: mixed values or unsupported expressions may limit skipping. Partitioning by a nearly unique customer ID can create excessive tiny files. Partition pruning and row-group skipping operate at different levels.</p>
+<p>Sources: <a href="https://arrow.apache.org/docs/r/articles/dataset.html">Arrow datasets</a> and <a href="https://duckdb.org/docs/stable/data/parquet/overview">DuckDB Parquet reading</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lazy-execution-plans-work-first" class="slide level2">
+<h2>Lazy execution plans work first</h2>
+<ul>
+<li><strong>Eager:</strong> run an operation immediately.</li>
+<li><strong>Lazy:</strong> build a plan before execution.</li>
+<li>An optimizer can move filters and remove unused columns.</li>
+<li>A final action executes the plan and produces a result.</li>
+</ul>
+<p><strong>Lazy execution still needs resources when the work runs.</strong></p>
+<aside class="notes">
+<p>For a lazy dataset, a filter often produces a new description of the desired computation. The engine can inspect the whole plan before reading data. It might push a date condition into the scan and discard unused product text. Methods such as collect in Arrow or Polars trigger execution and bring the resulting data into the client process. Laziness is different from streaming and different from distribution. A lazy plan may still run on one machine and may still need a large intermediate object. This distinction matters when explaining why a short chain of commands can use substantial resources at its final step.</p>
+<p>Source: <a href="https://docs.pola.rs/user-guide/concepts/lazy-api/">Polars lazy API</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="batches-need-a-valid-combining-rule" class="slide level2">
+<h2>Batches need a valid combining rule</h2>
+<ul>
+<li>Read a manageable portion of the input.</li>
+<li>Compute a partial result.</li>
+<li>Combine partial results correctly.</li>
+<li>Keep the accumulated state small enough for memory.</li>
+</ul>
+<p>For a mean: <strong>total sum ÷ total count</strong>.</p>
+<aside class="notes">
+<p>Chunking works naturally for mergeable summaries such as sums and counts. For a mean, keep the sum and count from each batch. An unweighted average of batch means can be wrong: a batch with one value of 100 and a batch with nine zeros have means of 100 and 0. Averaging those means gives 50, but the overall mean is 10. For missing data, the denominator should count the observed values used in the numerator. Exact medians, distinct-value sets, and global sorting can require more state or specialized algorithms. Even grouped sums can consume large memory if the number of distinct groups is enormous.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ways-to-scale-processing" class="slide level2">
+<h2>Ways to scale processing</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Approach</th>
+<th>What changes</th>
+<th>Tradeoff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Scale up</td>
+<td>More RAM, faster disk, more cores</td>
+<td>One-machine limits</td>
+</tr>
+<tr class="even">
+<td>Out-of-core</td>
+<td>Use batches and temporary disk</td>
+<td>More disk traffic</td>
+</tr>
+<tr class="odd">
+<td>Scale out</td>
+<td>Divide work across machines</td>
+<td>Network and coordination</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parallel work can happen within one machine or across many.</strong></p>
+<aside class="notes">
+<p>These approaches are compatible. A distributed engine may use multiple cores on each machine and spill temporary results to local disk. Scale-up can be the simplest operational choice when a larger machine meets the workload. Out-of-core processing lets supported computations handle data beyond RAM but still requires enough disk and a feasible amount of intermediate state. Scaling out is useful when the workload, throughput, or shared capacity justifies it. Doubling the number of machines rarely halves end-to-end runtime because some work remains sequential and some time goes to communication.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="distributed-processing-and-the-shuffle" class="slide level2">
+<h2>Distributed processing and the shuffle</h2>
+
+<img data-src="assets/distributed_aggregation.svg" width="1050" class="r-stretch quarto-figure-center"><p class="caption">Two input partitions each contain East and West sales. Local partial sums move by region to two reducers. East combines 100 and 50 into 150, and West combines 40 and 60 into 100. The movement between workers is the shuffle.</p><p><strong>Shuffle:</strong> move data so related keys reach the same worker.</p>
+<aside class="notes">
+<p>Walk through the two input partitions. Each worker first reduces its own transactions to a partial total by region. Those partial totals then move to workers responsible for the matching region, which combine them. A framework such as Spark schedules tasks and handles worker execution. Local aggregation reduces how much data must move. Other operations, including large joins and sorting, can trigger much more communication. A heavily concentrated key creates skew: one worker receives a disproportionate amount of work. More workers alone may not solve that problem.</p>
+<p>Sources: <a href="https://spark.apache.org/docs/latest/cluster-overview.html">Spark cluster overview</a> and <a href="https://docs.dask.org/en/stable/dataframe-best-practices.html">Dask DataFrame best practices</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="batch-and-stream-processing" class="slide level2">
+<h2>Batch and stream processing</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Batch</th>
+<th>Stream</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input</td>
+<td>A bounded collection</td>
+<td>An ongoing sequence</td>
+</tr>
+<tr class="even">
+<td>Example</td>
+<td>Yesterday’s regional revenue</td>
+<td>Sales in the last five minutes</td>
+</tr>
+<tr class="odd">
+<td>Main concern</td>
+<td>Throughput and completion time</td>
+<td>Latency and evolving state</td>
+</tr>
+<tr class="even">
+<td>Complication</td>
+<td>Large scans</td>
+<td>Late or duplicate events</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Batch processing works with a defined input, such as a particular day of files. Stream processing maintains results as new events arrive. Event time records when a sale happened, while processing time records when the system handled it. A delayed event can therefore change a previously reported total. Stream systems need policies for late data, deduplication, state retention, and recovery. Spark Structured Streaming is one tool that supports incremental processing. Micro-batches can implement a streaming workflow, so streaming does not necessarily mean processing one record at a time. Reliability guarantees depend on the complete source, processing, and destination setup.</p>
+<p>Source: <a href="https://spark.apache.org/docs/latest/streaming/index.html">Spark Structured Streaming</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="duckdb-sql-inside-your-application" class="slide level2">
+<h2>DuckDB: SQL inside your application</h2>
+<ul>
+<li>An embedded analytical database engine.</li>
+<li>Queries files directly, including Parquet and CSV.</li>
+<li>Uses multiple cores on one machine.</li>
+<li>Can spill supported operations to temporary disk.</li>
+</ul>
+<p><strong>Useful for local analytical queries from R or Python.</strong></p>
+<aside class="notes">
+<p>Embedded means that DuckDB runs within the application process rather than requiring a separate database server for these examples. Analytical queries scan, join, and summarize data, often returning a small table. DuckDB can read files without first importing them into a permanent database. Temporary storage supports many larger-than-memory operations, but disk capacity and operation-specific limits still matter. Some complex aggregates and combinations of operators can exhaust memory. The standard workflow shown here uses one machine. An ordinary DuckDB connection does not automatically distribute a query across a cluster.</p>
+<p>Sources: <a href="https://duckdb.org/docs/stable/clients/python/overview">DuckDB Python API</a> and <a href="https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads">workload tuning</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-example-data" class="slide level2">
+<h2>The example data</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sale_id</code></td>
+<td>Integer</td>
+<td>Transaction identifier</td>
+</tr>
+<tr class="even">
+<td><code>sale_date</code></td>
+<td>Date</td>
+<td>Recorded sale date</td>
+</tr>
+<tr class="odd">
+<td><code>region</code></td>
+<td>Text</td>
+<td>Sales region</td>
+</tr>
+<tr class="even">
+<td><code>amount_cents</code></td>
+<td>Integer</td>
+<td>Amount in cents</td>
+</tr>
+</tbody>
+</table>
+<p>All examples select <strong>2025</strong> and total <strong>cents by region</strong>.</p>
+<aside class="notes">
+<p>The bundle includes sales.csv and a setup_demo.py script that creates sales.parquet in the same folder. Run examples from that folder so relative paths resolve. Store monetary amounts as integer cents here to avoid binary floating-point rounding during the sum. This example assumes a single currency with two decimal places and known complete values. Production financial data may require decimal types, currency identifiers, exchange-rate policies, and additional validation. The dataset has twelve rows covering 2024–2026. It is deliberately small enough to inspect and does not demonstrate performance on genuinely large input.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-one-time-conversion-to-parquet" class="slide level2">
+<h2>A one-time conversion to Parquet</h2>
+<p>Run this SQL through DuckDB:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a aria-label="1"></a><span class="kw">COPY</span> (</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="kw">SELECT</span> sale_id:<span class="ch">:BIGINT</span> <span class="kw">AS</span> sale_id,</span>
+<span id="cb1-3"><a aria-label="3"></a>         sale_date:<span class="ch">:DATE</span> <span class="kw">AS</span> sale_date,</span>
+<span id="cb1-4"><a aria-label="4"></a>         region:<span class="ch">:VARCHAR</span> <span class="kw">AS</span> region,</span>
+<span id="cb1-5"><a aria-label="5"></a>         amount_cents:<span class="ch">:BIGINT</span> <span class="kw">AS</span> amount_cents</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="kw">FROM</span> read_csv(<span class="st">'sales.csv'</span>, <span class="kw">header</span> <span class="op">=</span> <span class="kw">true</span>)</span>
+<span id="cb1-7"><a aria-label="7"></a>) <span class="kw">TO</span> <span class="st">'sales.parquet'</span></span>
+<span id="cb1-8"><a aria-label="8"></a>  (FORMAT PARQUET, COMPRESSION ZSTD);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>COPY writes the query result directly to a file. The double-colon expressions cast each field to the intended type, and ZSTD selects a compression codec. Explicit types make the example’s schema clear. Invalid dates or values that cannot be cast should trigger investigation rather than silent deletion. A production ingestion job should specify parsing rules and validate nulls and key uniqueness before publication. Conversion has an initial cost that can be worthwhile when many later queries reuse the data. The included Python setup script executes this statement. It writes a local demo output, so run it in the supplied example folder.</p>
+<p>Source: <a href="https://duckdb.org/docs/stable/sql/statements/copy">DuckDB COPY statement</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="one-query-a-small-answer" class="slide level2">
+<h2>One query, a small answer</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a aria-label="1"></a><span class="kw">SELECT</span> region,</span>
+<span id="cb2-2"><a aria-label="2"></a>       <span class="fu">SUM</span>(amount_cents) <span class="kw">AS</span> revenue_cents</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="kw">FROM</span> read_parquet(<span class="st">'sales.parquet'</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a><span class="kw">WHERE</span> sale_date <span class="op">&gt;=</span> <span class="dt">DATE</span> <span class="st">'2025-01-01'</span></span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="kw">AND</span> sale_date <span class="op">&lt;</span>  <span class="dt">DATE</span> <span class="st">'2026-01-01'</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="kw">GROUP</span> <span class="kw">BY</span> region</span>
+<span id="cb2-7"><a aria-label="7"></a><span class="kw">ORDER</span> <span class="kw">BY</span> region;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Filter and aggregate before transferring the result.</strong></p>
+<aside class="notes">
+<p>The half-open date interval includes the start of 2025 and excludes the start of 2026. This form also transfers well to timestamp filtering when boundaries and time zones are defined properly. GROUP BY changes the unit of the result to one row per region. DuckDB can read the required Parquet columns and apply compatible filters within the scan. The ORDER BY is only sorting the small grouped result. For this synthetic dataset, East totals 30,000 cents, North 12,000, South 10,000, and West 30,000. The example is a query pattern, not a guarantee of a particular runtime.</p>
+<p>Source: <a href="https://duckdb.org/docs/stable/data/parquet/overview">DuckDB Parquet support</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="python-with-duckdb" class="slide level2">
+<h2>Python with DuckDB</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> duckdb</span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="cf">with</span> duckdb.<span class="ex">connect</span>() <span class="im">as</span> con:</span>
+<span id="cb3-4"><a aria-label="4"></a>    result <span class="op">=</span> con.execute(<span class="st">"""</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="st">        SELECT region, SUM(amount_cents) AS revenue_cents</span></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="st">        FROM read_parquet('sales.parquet')</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="st">        WHERE sale_date &gt;= DATE '2025-01-01'</span></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="st">          AND sale_date &lt;  DATE '2026-01-01'</span></span>
+<span id="cb3-9"><a aria-label="9"></a><span class="st">        GROUP BY region ORDER BY region</span></span>
+<span id="cb3-10"><a aria-label="10"></a><span class="st">    """</span>).df()</span>
+<span id="cb3-11"><a aria-label="11"></a></span>
+<span id="cb3-12"><a aria-label="12"></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Install the duckdb and pandas Python packages before running this example. The context manager opens a connection and closes it on exit. The SQL computation runs in DuckDB. The df method returns the result as a pandas DataFrame, so the resulting table must fit in Python’s memory. Here the four regional rows are small. Replacing this query with an unfiltered SELECT star and converting the entire answer to pandas could recreate the original memory problem. A large result can instead stay in files or be consumed in batches. The setup script also needs pandas because it checks this conversion.</p>
+<p>Source: <a href="https://duckdb.org/docs/stable/clients/python/overview">DuckDB Python API</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="r-with-duckdb" class="slide level2">
+<h2>R with DuckDB</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(DBI)</span>
+<span id="cb4-2"><a aria-label="2"></a>con <span class="ot">&lt;-</span> <span class="fu">dbConnect</span>(duckdb<span class="sc">::</span><span class="fu">duckdb</span>())</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a>result <span class="ot">&lt;-</span> <span class="fu">dbGetQuery</span>(con, <span class="st">"</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="st">  SELECT region, SUM(amount_cents) AS revenue_cents</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="st">  FROM read_parquet('sales.parquet')</span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="st">  WHERE sale_date &gt;= DATE '2025-01-01'</span></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="st">    AND sale_date &lt;  DATE '2026-01-01'</span></span>
+<span id="cb4-9"><a aria-label="9"></a><span class="st">  GROUP BY region ORDER BY region</span></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="st">"</span>)</span>
+<span id="cb4-11"><a aria-label="11"></a><span class="fu">dbDisconnect</span>(con, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-12"><a aria-label="12"></a>result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Install the DBI and duckdb R packages before running this example. DBI provides a common interface for database connections. DuckDB executes the SQL and dbGetQuery retrieves the answer into an R data frame. Close the connection when finished to release resources. In a reusable function, on.exit is a useful way to arrange cleanup if an error occurs. The retrieved result must fit in R’s memory. Aggregate totals may use a wider numeric representation than the input column, so inspect types before passing them to another package, especially for very large totals.</p>
+<p>Source: <a href="https://duckdb.org/docs/stable/clients/r">DuckDB R client</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="r-can-keep-computation-outside-ram" class="slide level2">
+<h2>R can keep computation outside RAM</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Role</th>
+<th>Main boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data.table</code></td>
+<td>Efficient local data manipulation</td>
+<td>Usually in memory</td>
+</tr>
+<tr class="even">
+<td><code>arrow</code></td>
+<td>Query file datasets with dplyr verbs</td>
+<td>Supported operations and result size</td>
+</tr>
+<tr class="odd">
+<td><code>DBI</code> + <code>dbplyr</code></td>
+<td>Send queries to a database</td>
+<td>Backend SQL support</td>
+</tr>
+<tr class="even">
+<td><code>sparklyr</code></td>
+<td>Work with Spark from R</td>
+<td>Cluster setup and data movement</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>R itself does not impose one universal data-processing model. Ordinary data frames normally reside in the R process, while these tools offer different execution paths. data.table improves the efficiency of local operations but does not automatically turn a table into a distributed dataset. dbplyr translates supported dplyr expressions into database SQL. Its collect method retrieves results locally, while show_query helps inspect the generated SQL. sparklyr exposes Spark through R interfaces. A remote backend can still return an answer too large for the R session, and backend-specific functions may require different syntax.</p>
+<p>Sources: <a href="https://rdatatable.gitlab.io/data.table/articles/datatable-intro.html">data.table introduction</a>, <a href="https://dbplyr.tidyverse.org/articles/dbplyr.html">dbplyr introduction</a>, and <a href="https://spark.posit.co/">sparklyr</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="r-with-arrow-collect-at-the-end" class="slide level2">
+<h2>R with Arrow: collect at the end</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">library</span>(arrow)</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a>result <span class="ot">&lt;-</span> <span class="fu">open_dataset</span>(<span class="st">"sales.parquet"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a aria-label="5"></a>  <span class="fu">filter</span>(sale_date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">"2025-01-01"</span>),</span>
+<span id="cb5-6"><a aria-label="6"></a>         sale_date <span class="sc">&lt;</span> <span class="fu">as.Date</span>(<span class="st">"2026-01-01"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a aria-label="7"></a>  <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span></span>
+<span id="cb5-8"><a aria-label="8"></a>  <span class="fu">summarise</span>(<span class="at">revenue_cents =</span> <span class="fu">sum</span>(amount_cents)) <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a aria-label="9"></a>  <span class="fu">arrange</span>(region) <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="fu">collect</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>open_dataset creates a reference to the data rather than loading every record into an R data frame. It can also point to a directory of compatible files. The dplyr operations describe a query that Arrow executes when collect requests the result. The regional summary then becomes local. Backend support matters: arbitrary R functions cannot necessarily run inside an Arrow dataset query, and unsupported expressions may require rewriting or deliberate collection of a sufficiently small subset. Arrow is distinct from Parquet: this example uses Arrow’s dataset and computation libraries to read a Parquet storage file.</p>
+<p>Source: <a href="https://arrow.apache.org/docs/r/articles/dataset.html">Arrow R datasets</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="python-also-has-several-execution-paths" class="slide level2">
+<h2>Python also has several execution paths</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Role</th>
+<th>Main boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pandas</code></td>
+<td>Local data frames and chunked reads</td>
+<td>Working memory</td>
+</tr>
+<tr class="even">
+<td><code>polars</code></td>
+<td>Optimized lazy queries and streaming</td>
+<td>Plan and operation support</td>
+</tr>
+<tr class="odd">
+<td><code>duckdb</code></td>
+<td>SQL analytics over files</td>
+<td>One-machine resources</td>
+</tr>
+<tr class="even">
+<td><code>dask</code></td>
+<td>Partitioned Python computations</td>
+<td>Scheduling and shuffles</td>
+</tr>
+<tr class="odd">
+<td><code>pyspark</code></td>
+<td>Python interface to Spark</td>
+<td>Deployment and transfers</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Python can describe operations that run in compiled libraries, in an embedded database, or on remote workers. Ordinary pandas DataFrames normally reside in memory. Dask partitions work and can use one machine or a cluster, but the complete pandas API is not interchangeable with Dask. PySpark sends supported DataFrame operations to Spark’s engine. Python user-defined functions can add serialization and execution overhead, so prefer engine-native operations when possible. Tool choice should follow the workload rather than language loyalty. Using a Python interface does not mean that all computation runs in a single Python loop.</p>
+<p>Sources: <a href="https://pandas.pydata.org/docs/user_guide/scale.html">pandas scaling</a>, <a href="https://docs.dask.org/en/stable/dataframe-best-practices.html">Dask best practices</a>, and <a href="https://spark.apache.org/docs/latest/cluster-overview.html">Spark cluster overview</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="python-with-polars-a-lazy-query" class="slide level2">
+<h2>Python with Polars: a lazy query</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">from</span> datetime <span class="im">import</span> date</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>result <span class="op">=</span> (</span>
+<span id="cb6-5"><a aria-label="5"></a>    pl.scan_parquet(<span class="st">"sales.parquet"</span>)</span>
+<span id="cb6-6"><a aria-label="6"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">"sale_date"</span>).is_between(</span>
+<span id="cb6-7"><a aria-label="7"></a>        date(<span class="dv">2025</span>, <span class="dv">1</span>, <span class="dv">1</span>), date(<span class="dv">2026</span>, <span class="dv">1</span>, <span class="dv">1</span>), closed<span class="op">=</span><span class="st">"left"</span>))</span>
+<span id="cb6-8"><a aria-label="8"></a>    .group_by(<span class="st">"region"</span>)</span>
+<span id="cb6-9"><a aria-label="9"></a>    .agg(pl.col(<span class="st">"amount_cents"</span>).<span class="bu">sum</span>().alias(<span class="st">"revenue_cents"</span>))</span>
+<span id="cb6-10"><a aria-label="10"></a>    .sort(<span class="st">"region"</span>)</span>
+<span id="cb6-11"><a aria-label="11"></a>    .collect(engine<span class="op">=</span><span class="st">"streaming"</span>)</span>
+<span id="cb6-12"><a aria-label="12"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>scan_parquet starts a lazy query. The filter uses the same half-open year interval as the SQL examples. group_by and agg form the regional totals, and sort orders the small output. collect with engine streaming requests batched execution. Some operations may need substantial state or fall back to in-memory execution, so the streaming option is not a universal memory guarantee. The final result is still a local Polars DataFrame. Use the query plan to understand what the engine can optimize. Calling read_parquet first would begin from an eager read rather than the lazy scan shown here.</p>
+<p>Sources: <a href="https://docs.pola.rs/user-guide/concepts/lazy-api/">Polars lazy API</a> and <a href="https://docs.pola.rs/user-guide/concepts/streaming/">streaming</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="python-with-pandas-chunked-csv-input" class="slide level2">
+<h2>Python with pandas: chunked CSV input</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a>totals <span class="op">=</span> Counter()</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="cf">for</span> chunk <span class="kw">in</span> pd.read_csv(<span class="st">"sales.csv"</span>, chunksize<span class="op">=</span><span class="dv">100_000</span>,</span>
+<span id="cb7-6"><a aria-label="6"></a>                         parse_dates<span class="op">=</span>[<span class="st">"sale_date"</span>]):</span>
+<span id="cb7-7"><a aria-label="7"></a>    keep <span class="op">=</span> chunk[<span class="st">"sale_date"</span>].between(</span>
+<span id="cb7-8"><a aria-label="8"></a>        <span class="st">"2025-01-01"</span>, <span class="st">"2026-01-01"</span>, inclusive<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb7-9"><a aria-label="9"></a>    partial <span class="op">=</span> chunk.loc[keep].groupby(<span class="st">"region"</span>)[<span class="st">"amount_cents"</span>].<span class="bu">sum</span>()</span>
+<span id="cb7-10"><a aria-label="10"></a>    totals.update(partial.to_dict())</span>
+<span id="cb7-11"><a aria-label="11"></a></span>
+<span id="cb7-12"><a aria-label="12"></a><span class="bu">print</span>(<span class="bu">dict</span>(<span class="bu">sorted</span>(totals.items())))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>This is an alternative for situations where CSV is the available input. chunksize bounds the number of input rows read at once, and the Counter adds partial totals by region. Calling update on this Counter adds numeric amounts rather than replacing earlier amounts. The state stays small here because there are only four regions. It would grow if the group key had millions of distinct values. This example assumes valid nonmissing integer amounts and parseable dates. It still scans the CSV text. The bundled Python script tests this combining logic with a smaller chunk size so several batches actually occur.</p>
+<p>Source: <a href="https://pandas.pydata.org/docs/user_guide/scale.html">pandas scaling and chunking</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-result-must-fit-somewhere" class="slide level2">
+<h2>The result must fit somewhere</h2>
+<ul>
+<li><code>collect()</code>, <code>.df()</code>, and <code>.compute()</code> can create local objects.</li>
+<li>A lazy source does not make an enormous result small.</li>
+<li>Summarize, select, or sample before collecting.</li>
+<li>Large outputs can remain in partitioned files or tables.</li>
+</ul>
+<aside class="notes">
+<p>This is a recurring boundary in scalable analysis. The backend may successfully process terabytes and then fail when the client requests a huge local result. Similar problems occur when a Spark result is collected to the driver or converted to pandas. For a plot, calculate the summary required for the display rather than retrieving every raw event. For another processing stage, write a dataset that the next stage can read. Sampling is useful for exploration when its design matches the question, but it can miss rare events and should not silently replace a complete calculation that the task requires.</p>
+<p>Sources: <a href="https://dbplyr.tidyverse.org/articles/dbplyr.html">dbplyr introduction</a> and <a href="https://docs.dask.org/en/stable/dataframe-best-practices.html">Dask best practices</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="big-data-modeling-has-separate-limits" class="slide level2">
+<h2>Big Data modeling has separate limits</h2>
+<ul>
+<li>Querying the data is only one part of the workload.</li>
+<li>Feature matrices and model state also consume memory.</li>
+<li>Some algorithms support incremental training.</li>
+<li>Algorithm complexity can dominate input size.</li>
+</ul>
+<p>Examples: <strong>SGD</strong>, <strong>MiniBatchKMeans</strong>, <strong>IncrementalPCA</strong>.</p>
+<aside class="notes">
+<p>An engine can prepare a training dataset without making every modeling algorithm scalable. A dense pairwise-distance computation, for example, grows approximately with the square of the number of observations. Sparse representations, sampling, mini-batches, and different algorithms may be needed. scikit-learn estimators with partial_fit can support incremental learning, but many estimators lack that interface. Mini-batching only helps out-of-core learning when data loading and feature construction are also batched. Likewise, a PyTorch DataLoader over tensors that already contain the entire dataset does not remove the earlier memory requirement. Preprocessing must remain consistent across batches and validation data.</p>
+<p>Source: <a href="https://scikit-learn.org/stable/computing/scaling_strategies.html">scikit-learn scaling strategies</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="data-quality-problems-scale-too" class="slide level2">
+<h2>Data quality problems scale too</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Duplicate transaction IDs</td>
+<td>Inflated totals</td>
+</tr>
+<tr class="even">
+<td>Incompatible units or currencies</td>
+<td>Invalid comparisons</td>
+</tr>
+<tr class="odd">
+<td>Changing schemas</td>
+<td>Broken or misleading pipelines</td>
+</tr>
+<tr class="even">
+<td>Missing or late events</td>
+<td>Incomplete summaries</td>
+</tr>
+<tr class="odd">
+<td>Repeated join keys</td>
+<td>Unexpected row multiplication</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Validation should run at ingestion and after major transformations. Check the expected unit of observation and uniqueness of keys before joining. Record row counts and compare sums before and after operations where preservation is expected. Distinguish a truly missing amount from a genuine zero. A region that changes its reporting software may appear to change sales simply because a field or timestamp changed. Some data-quality checks can run exactly as database queries, while others require sampling and investigation. A pipeline that runs successfully can still produce analytically invalid output.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="large-samples-do-not-remove-bias" class="slide level2">
+<h2>Large samples do not remove bias</h2>
+<ul>
+<li>Coverage determines who appears in the data.</li>
+<li>Confounding can distort associations.</li>
+<li>Repeated records reduce effective independence.</li>
+<li>Tiny effects can produce very small p-values.</li>
+</ul>
+<p>Report <strong>effect sizes, uncertainty, and practical meaning</strong>.</p>
+<aside class="notes">
+<p>An enormous archive of app users may still exclude people who do not use the app. Increasing the number of such records does not repair that coverage gap. Many transactions from the same customer or store are correlated, so the number of rows can exaggerate the amount of independent information. Inference may need clustering, hierarchical models, or a design that respects the dependence. With large samples, very small effects can be statistically detectable but unimportant for a decision. Multiple comparisons and exploratory model searches also require care. Big observational datasets do not establish causality by size alone.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aggregation-changes-the-question" class="slide level2">
+<h2>Aggregation changes the question</h2>
+<ul>
+<li>A regional total measures scale.</li>
+<li>Revenue per store measures something different.</li>
+<li>Overall trends can hide subgroup differences.</li>
+<li>Approximate summaries need an accuracy statement.</li>
+</ul>
+<p><strong>The right denominator matters as much as the numerator.</strong></p>
+<aside class="notes">
+<p>Return to the running example. A region with more stores may have more revenue even if its typical store performs worse. Revenue per active store, per customer, or per transaction answers different questions. Group composition can also change over time and produce an overall trend that differs from trends within groups. When combining partitions, preserve the sufficient totals and counts needed for a weighted mean. Approximate distinct counts or quantiles can save time and memory, but document that they are estimates and describe the relevant error or validation. Approximation of a computation is different from sampling a population.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="leakage-and-drift-can-mislead-models" class="slide level2">
+<h2>Leakage and drift can mislead models</h2>
+<ul>
+<li>Future information can leak into training features.</li>
+<li>The same person can appear in training and testing.</li>
+<li>Preprocessing fitted on all data leaks information.</li>
+<li>Relationships can change after deployment.</li>
+</ul>
+<p><strong>Validation should reflect the intended prediction setting.</strong></p>
+<aside class="notes">
+<p>For a future-sales prediction task, features must contain only information available at prediction time. A random row split may put transactions from the same customer into both sets, giving an optimistic evaluation when the intended task involves new customers. Use time-based or group-based splits when the application calls for them. Fit scaling, imputation, and category learning on training data, then apply those fitted rules to held-out data. Drift includes changes in input distributions, outcome rates, or the relationship between features and outcomes. Monitor both data and performance using a comparison that reflects the application.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="access-cost-and-reproducibility" class="slide level2">
+<h2>Access, cost, and reproducibility</h2>
+<ul>
+<li>Limit access to sensitive fields.</li>
+<li>Track data sources and transformation versions.</li>
+<li>Save schema and environment information.</li>
+<li>Monitor scans, storage, transfers, and temporary disk.</li>
+<li>Plan retention and cleanup.</li>
+</ul>
+<aside class="notes">
+<p>Distributed systems can create additional copies in worker storage, caches, logs, and intermediate outputs. Governance needs to cover those locations as well as the main dataset. Capture enough provenance to connect a report to its source snapshot, code, configuration, and package environment. A random seed alone does not guarantee reproducibility when parallel operations or data snapshots change. Cost can come from scanned bytes, compute time, object requests, and network transfers. Temporary spill files also need storage and cleanup. These are design considerations for a sustainable workflow rather than reasons to collect data without a clear purpose.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="choosing-a-starting-point" class="slide level2">
+<h2>Choosing a starting point</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Reasonable starting point</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data and intermediates fit comfortably in RAM</td>
+<td>pandas or data.table</td>
+</tr>
+<tr class="even">
+<td>Repeated SQL summaries over local files</td>
+<td>DuckDB + Parquet</td>
+</tr>
+<tr class="odd">
+<td>File queries using data-frame expressions</td>
+<td>Arrow or lazy Polars</td>
+</tr>
+<tr class="even">
+<td>Data already lives in a database</td>
+<td>Query through DBI/dbplyr or Python</td>
+</tr>
+<tr class="odd">
+<td>Work requires several machines</td>
+<td>Spark or Dask</td>
+</tr>
+<tr class="even">
+<td>Answers must update as events arrive</td>
+<td>A streaming engine</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>This table is guidance, not a benchmark ranking or an exclusive mapping. DuckDB can work with remote files, and Spark or Dask can also run locally. Data locality, team experience, concurrency, required functions, and operational support affect the decision. Benchmark a representative workload rather than a trivial head or count. Measure wall-clock time, peak memory, disk or network traffic, and cost, then check that the outputs agree. A familiar, well-supported engine that meets the requirements is often the right choice even when another tool wins a narrow benchmark.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="main-takeaways" class="slide level2">
+<h2>Main takeaways</h2>
+<ul>
+<li>Big Data is relative to a workload and its resources.</li>
+<li>Reading less often matters more than adding machines.</li>
+<li>Parquet stores data efficiently for analytical access.</li>
+<li>Engines execute the work that R or Python describes.</li>
+<li>Sound analysis still requires sound data and validation.</li>
+</ul>
+<aside class="notes">
+<p>End by revisiting the regional revenue question. We only needed a few columns, one year, and a small grouped result. Efficient storage and an appropriate engine can keep most raw data outside the analysis session. When the workload exceeds one machine, distribution becomes another option with its own costs. Separate the engineering achievement of completing a computation from the analytical achievement of producing a useful, defensible answer. The bundled examples are available for an instructor demonstration, and the following references support further reading and adaptation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="references-storage-and-local-processing" class="slide level2 references">
+<h2>References: storage and local processing</h2>
+<ul>
+<li><a href="https://parquet.apache.org/docs/overview/">Apache Parquet: overview and format</a></li>
+<li><a href="https://duckdb.org/docs/stable/data/parquet/overview">DuckDB: querying Parquet</a></li>
+<li><a href="https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads">DuckDB: larger-than-memory workloads</a></li>
+<li><a href="https://duckdb.org/docs/stable/clients/python/overview">DuckDB: Python</a> and <a href="https://duckdb.org/docs/stable/clients/r">R</a> clients</li>
+<li><a href="https://arrow.apache.org/docs/r/articles/dataset.html">Apache Arrow: R datasets</a></li>
+<li><a href="https://docs.pola.rs/user-guide/concepts/lazy-api/">Polars: lazy API</a> and <a href="https://docs.pola.rs/user-guide/concepts/streaming/">streaming</a></li>
+</ul>
+<aside class="notes">
+<p>These links point to official project documentation. Tool behavior can change between versions, so use the documentation that matches the installed package. The lecture avoids version-specific performance claims. Parquet’s documentation explains the storage format, while engine documentation explains how readers make use of it. For an instructor walkthrough, start with the tiny bundled fixture and verify the shared four-row answer before adapting the queries to a larger dataset. Documentation links were checked while preparing the lecture on November 25, 2026.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="references-language-tools-and-scale" class="slide level2 references">
+<h2>References: language tools and scale</h2>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/user_guide/scale.html">pandas: scaling to large datasets</a></li>
+<li><a href="https://rdatatable.gitlab.io/data.table/articles/datatable-intro.html">data.table: introduction</a></li>
+<li><a href="https://dbplyr.tidyverse.org/articles/dbplyr.html">dbplyr: database queries from R</a></li>
+<li><a href="https://spark.posit.co/">sparklyr: R interface to Spark</a></li>
+<li><a href="https://spark.apache.org/docs/latest/cluster-overview.html">Spark: clusters</a> and <a href="https://spark.apache.org/docs/latest/streaming/index.html">streaming</a></li>
+<li><a href="https://docs.dask.org/en/stable/dataframe-best-practices.html">Dask: DataFrame best practices</a></li>
+<li><a href="https://scikit-learn.org/stable/computing/scaling_strategies.html">scikit-learn: scaling strategies</a></li>
+</ul>
+<aside class="notes">
+<p>The pandas and Dask guidance discuss working-set size and the cost of moving data. dbplyr and sparklyr illustrate how familiar R syntax can describe work performed by another engine. scikit-learn documents which estimators support incremental learning. For presentation controls and speaker notes, consult the official Quarto guide at https://quarto.org/docs/presentations/revealjs/presenting.html. The slide source uses standard fenced notes and separate SCSS styling. All code blocks are display-only, so rendering does not require the R and Python analysis packages.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-pointer/pointer.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'pointer': {"key":"q","color":"red","pointerSize":16,"alwaysVisible":false},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealPointer, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("www\.inqs\.info\/d300_f26");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+            let selectedAnnoteEl;
+            const selectorForAnnotation = ( cell, annotation) => {
+              let cellAttr = 'data-code-cell="' + cell + '"';
+              let lineAttr = 'data-code-annotation="' +  annotation + '"';
+              const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+              return selector;
+            }
+            const selectCodeLines = (annoteEl) => {
+              const doc = window.document;
+              const targetCell = annoteEl.getAttribute("data-target-cell");
+              const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+              const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+              const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+              const lineIds = lines.map((line) => {
+                return targetCell + "-" + line;
+              })
+              let top = null;
+              let height = null;
+              let parent = null;
+              if (lineIds.length > 0) {
+                  //compute the position of the single el (top and bottom and make a div)
+                  const el = window.document.getElementById(lineIds[0]);
+                  top = el.offsetTop;
+                  height = el.offsetHeight;
+                  parent = el.parentElement.parentElement;
+                if (lineIds.length > 1) {
+                  const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+                  const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+                  height = bottom - top;
+                }
+                if (top !== null && height !== null && parent !== null) {
+                  // cook up a div (if necessary) and position it 
+                  let div = window.document.getElementById("code-annotation-line-highlight");
+                  if (div === null) {
+                    div = window.document.createElement("div");
+                    div.setAttribute("id", "code-annotation-line-highlight");
+                    div.style.position = 'absolute';
+                    parent.appendChild(div);
+                  }
+                  div.style.top = top - 2 + "px";
+                  div.style.height = height + 4 + "px";
+                  div.style.left = 0;
+                  let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+                  if (gutterDiv === null) {
+                    gutterDiv = window.document.createElement("div");
+                    gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                    gutterDiv.style.position = 'absolute';
+                    const codeCell = window.document.getElementById(targetCell);
+                    const gutter = codeCell.querySelector('.code-annotation-gutter');
+                    gutter.appendChild(gutterDiv);
+                  }
+                  gutterDiv.style.top = top - 2 + "px";
+                  gutterDiv.style.height = height + 4 + "px";
+                }
+                selectedAnnoteEl = annoteEl;
+              }
+            };
+            const unselectCodeLines = () => {
+              const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+              elementsIds.forEach((elId) => {
+                const div = window.document.getElementById(elId);
+                if (div) {
+                  div.remove();
+                }
+              });
+              selectedAnnoteEl = undefined;
+            };
+              // Handle positioning of the toggle
+          window.addEventListener(
+            "resize",
+            throttle(() => {
+              elRect = undefined;
+              if (selectedAnnoteEl) {
+                selectCodeLines(selectedAnnoteEl);
+              }
+            }, 10)
+          );
+          function throttle(fn, ms) {
+          let throttle = false;
+          let timer;
+            return (...args) => {
+              if(!throttle) { // first call gets through
+                  fn.apply(this, args);
+                  throttle = true;
+              } else { // all the others get throttled
+                  if(timer) clearTimeout(timer); // cancel #2
+                  timer = setTimeout(() => {
+                    fn.apply(this, args);
+                    timer = throttle = false;
+                  }, ms);
+              }
+            };
+          }
+            const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+            for (let i=0; i<annoteTargets.length; i++) {
+              const annoteTarget = annoteTargets[i];
+              const targetCell = annoteTarget.getAttribute("data-target-cell");
+              const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+              const contentFn = () => {
+                const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+                if (content) {
+                  const tipContent = content.cloneNode(true);
+                  tipContent.classList.add("code-annotation-tip-content");
+                  return tipContent.outerHTML;
+                }
+              }
+              const config = {
+                allowHTML: true,
+                content: contentFn,
+                onShow: (instance) => {
+                  selectCodeLines(instance.reference);
+                  instance.reference.classList.add('code-annotation-active');
+                  window.tippy.hideAll();
+                },
+                onHide: (instance) => {
+                  unselectCodeLines();
+                  instance.reference.classList.remove('code-annotation-active');
+                },
+                maxWidth: 300,
+                delay: [50, 0],
+                duration: [200, 0],
+                offset: [5, 10],
+                arrow: true,
+                trigger: 'click',
+                appendTo: function(el) {
+                  return el.parentElement.parentElement.parentElement;
+                },
+                interactive: true,
+                interactiveBorder: 10,
+                theme: 'light-border',
+                placement: 'right',
+                positionFixed: true,
+                popperOptions: {
+                  modifiers: [
+                  {
+                    name: 'flip',
+                    options: {
+                      flipVariations: false, // true by default
+                      allowedAutoPlacements: ['right'],
+                      fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                    },
+                  },
+                  {
+                    name: 'preventOverflow',
+                    options: {
+                      mainAxis: false,
+                      altAxis: false
+                    }
+                  }
+                  ]        
+                }      
+              };
+              window.tippy(annoteTarget, config); 
+            }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -1,0 +1,608 @@
+---
+title: "Big Data"
+format:
+  revealjs:
+    scrollable: true
+    navigation-mode: vertical
+    theme: [default, styles.scss]
+    controls-layout: edges
+    controls-tutorial: true
+    code-annotations: select
+    progress: true
+    slide-number: c/t
+    incremental: false 
+    
+revealjs-plugins:
+  - pointer
+  
+filters: 
+  - code-fullscreen
+  - reveal-auto-agenda
+
+editor: source
+
+order: 13
+draft: true
+---
+
+# What is Big Data?
+
+## What is Big Data?
+
+**Big Data exceeds the practical limits of a conventional workflow.**
+
+- The limits may involve memory, time, cost, or complexity.
+- “Big” depends on the task and available hardware.
+- There is no universal row-count or file-size threshold.
+
+::: {.notes}
+Treat this as a working definition rather than a fixed numerical standard. A laptop processing a large text archive faces different limits from a server computing a few summary statistics. The same table can be manageable for a count but expensive for repeated sorting, a many-to-many join, or a model that constructs pairwise distances. A practical assessment includes the size of the raw input, the size of intermediate results, and the deadline for producing an answer. Big Data is therefore a property of a workload in context, not just a file.
+:::
+
+## The five Vs
+
+| Dimension | Meaning | Example |
+|---|---|---|
+| **Volume** | Amount of data | Years of transactions |
+| **Velocity** | Arrival and response speed | Live sensor readings |
+| **Variety** | Different structures | Tables, JSON, images |
+| **Veracity** | Reliability | Missing or duplicated events |
+| **Value** | Usefulness | A decision the data can support |
+
+::: {.notes}
+The Vs are a teaching framework, and different sources use different numbers of Vs. The original three emphasize volume, velocity, and variety. Veracity and value help connect the engineering problem to analysis. A system might handle the storage volume but fail to deliver results quickly enough. Another might ingest many formats while combining incompatible definitions. Value asks whether collecting and processing the data serves a concrete purpose. More collection can increase cost and privacy exposure without improving a decision. The dimensions can overlap, so avoid treating them as independent categories.
+:::
+
+## A running example: retail sales
+
+**Question:** How much revenue did each region generate in 2025?
+
+- Sales arrive from many stores over several years.
+- Raw exports contain more fields than this question needs.
+- The answer has only one row per region.
+
+**A large input can produce a small result.**
+
+::: {.notes}
+Imagine a retailer collecting transaction exports every day. The full archive includes customer details, product descriptions, device logs, and records from many years. Regional annual revenue only needs the sale date, region, and amount. This illustrates why transferring the complete archive into a notebook can be unnecessary. Later examples use a small synthetic sales file with the same structure. Revenue here means the sum of recorded transaction amounts in the selected year. A real project would first agree on the treatment of refunds, taxes, cancellations, and currencies.
+:::
+
+## Problems with traditional approaches
+
+| Familiar approach | What becomes expensive |
+|---|---|
+| Open everything in a spreadsheet | Capacity and manual maintenance |
+| Load every file into a data frame | RAM and temporary objects |
+| Repeatedly scan text files | Parsing and disk reads |
+| Run work sequentially | Long completion times |
+| Copy data between tools | Transfer time and inconsistent versions |
+
+::: {.notes}
+These are limitations of common workflows, not a claim that older tools cannot scale. A well-designed relational database can already process substantial datasets using indexes, query optimization, and disk-backed execution. Problems arise when a workflow assumes that every record must be local and immediately available in a single object. Manual edits also become hard to audit as files multiply. Before replacing tools, locate the actual bottleneck: memory, storage throughput, computation, network transfer, or coordination between people and systems.
+:::
+
+## File size is not memory use
+
+- Compressed files expand during reading.
+- Strings, indexes, and objects add overhead.
+- Joins and transformations create intermediate results.
+- Other programs also need memory.
+
+**A file smaller than RAM can still exhaust RAM.**
+
+::: {.notes}
+For an illustrative lower bound, 100 million rows with ten 64-bit numeric values require about eight billion bytes just for the numeric values. That is approximately 8 GB in decimal units or 7.45 GiB. This excludes indexes, object metadata, missing-value representations, string storage, and temporary arrays. A compressed file can be much smaller than this representation. A join can create more rows than either input, especially when keys repeat on both sides. There is no dependable universal multiplier from file size to memory use. Measure the actual representation and leave room for peak working memory.
+:::
+
+## Solutions target specific bottlenecks
+
+| Problem | Useful response |
+|---|---|
+| Too much data read | Select columns and filter early |
+| Repeated text parsing | Store typed data in Parquet |
+| Working set exceeds RAM | Process batches or spill to disk |
+| One machine takes too long | Parallelize or distribute suitable work |
+| Raw data moves repeatedly | Run queries near the storage |
+
+::: {.notes}
+These responses often work together. For example, a DuckDB query can read selected Parquet columns, filter records, aggregate them, and return a small result. Parquet alone does not execute queries, and adding RAM does not fix biased data. Start by reducing unnecessary work, then measure the remaining limits. A cluster adds scheduling, network traffic, and administration, so distributing a small query can make it slower. Querying near storage can mean a local engine reading local files or a remote warehouse doing the computation where the data already resides.
+:::
+
+## A Big Data processing workflow
+
+1. **Define** the question, unit of observation, and result.
+2. **Ingest** data and preserve a traceable raw copy.
+3. **Validate** types, keys, ranges, and missing values.
+4. **Organize** storage for expected queries.
+5. **Process** using suitable resources.
+6. **Analyze and monitor** results and data changes.
+
+::: {.notes}
+This is an iterative workflow. Validation can reveal a problem that requires revisiting ingestion or the question itself. Preserving a raw copy means maintaining an authorized, governed source that allows investigation and reproducibility. It does not mean retaining all sensitive data forever. Define identifiers and timestamps before combining sources. Save cleaned outputs separately from raw inputs and record transformations. Monitoring matters when a pipeline repeats: new files may change schema, arrive late, or contain different values. The final result should carry enough provenance to explain how it was produced.
+:::
+
+## Different tools play different roles
+
+| Role | Examples | Purpose |
+|---|---|---|
+| Storage format | Parquet, CSV | Represent data in files |
+| Storage location | Local disk, object storage | Hold the files |
+| Processing engine | DuckDB, Spark | Execute operations |
+| Memory format and libraries | Apache Arrow | Share and process columnar data |
+| Programming interface | R, Python, SQL | Express the analysis |
+
+::: {.notes}
+These roles can overlap, but the distinctions prevent common misconceptions. A Parquet file is a storage representation rather than a database server. DuckDB is an engine that can query Parquet directly. Arrow includes an in-memory format and libraries, with dataset interfaces that also work with files. Python and R can act as clients that send instructions to an engine. The data does not have to become one giant local data frame. Object storage holds objects such as files and usually needs another system to query them.
+:::
+
+## Parquet compared with CSV
+
+| Feature | CSV | Parquet |
+|---|---|---|
+| Representation | Delimited text records | Binary, column-oriented |
+| Types | Interpreted when reading | Stored in a schema |
+| Compression | Optional file compression | Column encodings and compression |
+| Analytical reads | Often parse much of the text | Read selected column chunks |
+| Manual inspection | Easy with a text editor | Requires a reader |
+
+::: {.notes}
+CSV is useful for simple interchange and inspection. Parquet suits repeated analytical reads, particularly when queries use only a subset of columns. A Parquet file contains row groups, with separate column chunks inside each group. Column encodings can exploit repeated or similar values, and compression can reduce storage and transfer. These advantages depend on the data, writer settings, and reader. Avoid promising a fixed compression ratio or speedup. Parquet also supports nested types, though this lecture focuses on rectangular sales data. Updating individual records generally calls for a database or an additional table-management layer.
+
+Sources: [Parquet overview](https://parquet.apache.org/docs/overview/) and [file format](https://parquet.apache.org/docs/file-format/).
+:::
+
+## Column selection reduces reading
+
+![Schematic of a sales table with date, region, amount, and description columns. The revenue query reads date, region, and amount while skipping the description column.](assets/column_selection.svg){width=1050}
+
+**Projection pushdown:** the reader requests only needed columns.
+
+::: {.notes}
+The diagram shows a logical selection, not a byte-level picture of a Parquet file. A query that filters by date and groups by region needs those columns even when its final output displays only region and revenue. Product descriptions can stay unread. Pushdown means passing the selection to the reader so the unnecessary columns are avoided at the source. Selecting columns after loading an entire data frame cannot undo the earlier reads or allocations. The benefit tends to be greater for wide datasets when only a few columns are required.
+
+Source: [DuckDB partial Parquet reading](https://duckdb.org/docs/stable/data/parquet/overview#partial-reading).
+:::
+
+## Filters can skip files and row groups
+
+- **Partition pruning:** skip folders such as `year=2024`.
+- **Statistics-based skipping:** reject row groups outside a date range.
+- **Filtering:** check qualifying records in the remaining data.
+- Useful layout depends on the queries people run.
+
+::: {.notes}
+Suppose files live under sales/year=2024/ and sales/year=2025/. A compatible reader can infer year from these paths and skip 2024 when the query explicitly selects year 2025. Inside a file, date minimum and maximum statistics may show that a row group cannot match a filter. Reading those statistics is cheaper than reading all its values. Pushdown does not guarantee that only matching rows are read: mixed values or unsupported expressions may limit skipping. Partitioning by a nearly unique customer ID can create excessive tiny files. Partition pruning and row-group skipping operate at different levels.
+
+Sources: [Arrow datasets](https://arrow.apache.org/docs/r/articles/dataset.html) and [DuckDB Parquet reading](https://duckdb.org/docs/stable/data/parquet/overview).
+:::
+
+## Lazy execution plans work first
+
+- **Eager:** run an operation immediately.
+- **Lazy:** build a plan before execution.
+- An optimizer can move filters and remove unused columns.
+- A final action executes the plan and produces a result.
+
+**Lazy execution still needs resources when the work runs.**
+
+::: {.notes}
+For a lazy dataset, a filter often produces a new description of the desired computation. The engine can inspect the whole plan before reading data. It might push a date condition into the scan and discard unused product text. Methods such as collect in Arrow or Polars trigger execution and bring the resulting data into the client process. Laziness is different from streaming and different from distribution. A lazy plan may still run on one machine and may still need a large intermediate object. This distinction matters when explaining why a short chain of commands can use substantial resources at its final step.
+
+Source: [Polars lazy API](https://docs.pola.rs/user-guide/concepts/lazy-api/).
+:::
+
+## Batches need a valid combining rule
+
+- Read a manageable portion of the input.
+- Compute a partial result.
+- Combine partial results correctly.
+- Keep the accumulated state small enough for memory.
+
+For a mean: **total sum ÷ total count**.
+
+::: {.notes}
+Chunking works naturally for mergeable summaries such as sums and counts. For a mean, keep the sum and count from each batch. An unweighted average of batch means can be wrong: a batch with one value of 100 and a batch with nine zeros have means of 100 and 0. Averaging those means gives 50, but the overall mean is 10. For missing data, the denominator should count the observed values used in the numerator. Exact medians, distinct-value sets, and global sorting can require more state or specialized algorithms. Even grouped sums can consume large memory if the number of distinct groups is enormous.
+:::
+
+## Ways to scale processing
+
+| Approach | What changes | Tradeoff |
+|---|---|---|
+| Scale up | More RAM, faster disk, more cores | One-machine limits |
+| Out-of-core | Use batches and temporary disk | More disk traffic |
+| Scale out | Divide work across machines | Network and coordination |
+
+**Parallel work can happen within one machine or across many.**
+
+::: {.notes}
+These approaches are compatible. A distributed engine may use multiple cores on each machine and spill temporary results to local disk. Scale-up can be the simplest operational choice when a larger machine meets the workload. Out-of-core processing lets supported computations handle data beyond RAM but still requires enough disk and a feasible amount of intermediate state. Scaling out is useful when the workload, throughput, or shared capacity justifies it. Doubling the number of machines rarely halves end-to-end runtime because some work remains sequential and some time goes to communication.
+:::
+
+## Distributed processing and the shuffle
+
+![Two input partitions each contain East and West sales. Local partial sums move by region to two reducers. East combines 100 and 50 into 150, and West combines 40 and 60 into 100. The movement between workers is the shuffle.](assets/distributed_aggregation.svg){width=1050}
+
+**Shuffle:** move data so related keys reach the same worker.
+
+::: {.notes}
+Walk through the two input partitions. Each worker first reduces its own transactions to a partial total by region. Those partial totals then move to workers responsible for the matching region, which combine them. A framework such as Spark schedules tasks and handles worker execution. Local aggregation reduces how much data must move. Other operations, including large joins and sorting, can trigger much more communication. A heavily concentrated key creates skew: one worker receives a disproportionate amount of work. More workers alone may not solve that problem.
+
+Sources: [Spark cluster overview](https://spark.apache.org/docs/latest/cluster-overview.html) and [Dask DataFrame best practices](https://docs.dask.org/en/stable/dataframe-best-practices.html).
+:::
+
+## Batch and stream processing
+
+| | Batch | Stream |
+|---|---|---|
+| Input | A bounded collection | An ongoing sequence |
+| Example | Yesterday’s regional revenue | Sales in the last five minutes |
+| Main concern | Throughput and completion time | Latency and evolving state |
+| Complication | Large scans | Late or duplicate events |
+
+::: {.notes}
+Batch processing works with a defined input, such as a particular day of files. Stream processing maintains results as new events arrive. Event time records when a sale happened, while processing time records when the system handled it. A delayed event can therefore change a previously reported total. Stream systems need policies for late data, deduplication, state retention, and recovery. Spark Structured Streaming is one tool that supports incremental processing. Micro-batches can implement a streaming workflow, so streaming does not necessarily mean processing one record at a time. Reliability guarantees depend on the complete source, processing, and destination setup.
+
+Source: [Spark Structured Streaming](https://spark.apache.org/docs/latest/streaming/index.html).
+:::
+
+## DuckDB: SQL inside your application
+
+- An embedded analytical database engine.
+- Queries files directly, including Parquet and CSV.
+- Uses multiple cores on one machine.
+- Can spill supported operations to temporary disk.
+
+**Useful for local analytical queries from R or Python.**
+
+::: {.notes}
+Embedded means that DuckDB runs within the application process rather than requiring a separate database server for these examples. Analytical queries scan, join, and summarize data, often returning a small table. DuckDB can read files without first importing them into a permanent database. Temporary storage supports many larger-than-memory operations, but disk capacity and operation-specific limits still matter. Some complex aggregates and combinations of operators can exhaust memory. The standard workflow shown here uses one machine. An ordinary DuckDB connection does not automatically distribute a query across a cluster.
+
+Sources: [DuckDB Python API](https://duckdb.org/docs/stable/clients/python/overview) and [workload tuning](https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads).
+:::
+
+## The example data
+
+| Column | Type | Meaning |
+|---|---|---|
+| `sale_id` | Integer | Transaction identifier |
+| `sale_date` | Date | Recorded sale date |
+| `region` | Text | Sales region |
+| `amount_cents` | Integer | Amount in cents |
+
+All examples select **2025** and total **cents by region**.
+
+::: {.notes}
+The bundle includes sales.csv and a setup_demo.py script that creates sales.parquet in the same folder. Run examples from that folder so relative paths resolve. Store monetary amounts as integer cents here to avoid binary floating-point rounding during the sum. This example assumes a single currency with two decimal places and known complete values. Production financial data may require decimal types, currency identifiers, exchange-rate policies, and additional validation. The dataset has twelve rows covering 2024–2026. It is deliberately small enough to inspect and does not demonstrate performance on genuinely large input.
+:::
+
+## A one-time conversion to Parquet
+
+Run this SQL through DuckDB:
+
+```sql
+COPY (
+  SELECT sale_id::BIGINT AS sale_id,
+         sale_date::DATE AS sale_date,
+         region::VARCHAR AS region,
+         amount_cents::BIGINT AS amount_cents
+  FROM read_csv('sales.csv', header = true)
+) TO 'sales.parquet'
+  (FORMAT PARQUET, COMPRESSION ZSTD);
+```
+
+::: {.notes}
+COPY writes the query result directly to a file. The double-colon expressions cast each field to the intended type, and ZSTD selects a compression codec. Explicit types make the example’s schema clear. Invalid dates or values that cannot be cast should trigger investigation rather than silent deletion. A production ingestion job should specify parsing rules and validate nulls and key uniqueness before publication. Conversion has an initial cost that can be worthwhile when many later queries reuse the data. The included Python setup script executes this statement. It writes a local demo output, so run it in the supplied example folder.
+
+Source: [DuckDB COPY statement](https://duckdb.org/docs/stable/sql/statements/copy).
+:::
+
+## One query, a small answer
+
+```sql
+SELECT region,
+       SUM(amount_cents) AS revenue_cents
+FROM read_parquet('sales.parquet')
+WHERE sale_date >= DATE '2025-01-01'
+  AND sale_date <  DATE '2026-01-01'
+GROUP BY region
+ORDER BY region;
+```
+
+**Filter and aggregate before transferring the result.**
+
+::: {.notes}
+The half-open date interval includes the start of 2025 and excludes the start of 2026. This form also transfers well to timestamp filtering when boundaries and time zones are defined properly. GROUP BY changes the unit of the result to one row per region. DuckDB can read the required Parquet columns and apply compatible filters within the scan. The ORDER BY is only sorting the small grouped result. For this synthetic dataset, East totals 30,000 cents, North 12,000, South 10,000, and West 30,000. The example is a query pattern, not a guarantee of a particular runtime.
+
+Source: [DuckDB Parquet support](https://duckdb.org/docs/stable/data/parquet/overview).
+:::
+
+## Python with DuckDB
+
+```python
+import duckdb
+
+with duckdb.connect() as con:
+    result = con.execute("""
+        SELECT region, SUM(amount_cents) AS revenue_cents
+        FROM read_parquet('sales.parquet')
+        WHERE sale_date >= DATE '2025-01-01'
+          AND sale_date <  DATE '2026-01-01'
+        GROUP BY region ORDER BY region
+    """).df()
+
+print(result)
+```
+
+::: {.notes}
+Install the duckdb and pandas Python packages before running this example. The context manager opens a connection and closes it on exit. The SQL computation runs in DuckDB. The df method returns the result as a pandas DataFrame, so the resulting table must fit in Python’s memory. Here the four regional rows are small. Replacing this query with an unfiltered SELECT star and converting the entire answer to pandas could recreate the original memory problem. A large result can instead stay in files or be consumed in batches. The setup script also needs pandas because it checks this conversion.
+
+Source: [DuckDB Python API](https://duckdb.org/docs/stable/clients/python/overview).
+:::
+
+## R with DuckDB
+
+```r
+library(DBI)
+con <- dbConnect(duckdb::duckdb())
+
+result <- dbGetQuery(con, "
+  SELECT region, SUM(amount_cents) AS revenue_cents
+  FROM read_parquet('sales.parquet')
+  WHERE sale_date >= DATE '2025-01-01'
+    AND sale_date <  DATE '2026-01-01'
+  GROUP BY region ORDER BY region
+")
+dbDisconnect(con, shutdown = TRUE)
+result
+```
+
+::: {.notes}
+Install the DBI and duckdb R packages before running this example. DBI provides a common interface for database connections. DuckDB executes the SQL and dbGetQuery retrieves the answer into an R data frame. Close the connection when finished to release resources. In a reusable function, on.exit is a useful way to arrange cleanup if an error occurs. The retrieved result must fit in R’s memory. Aggregate totals may use a wider numeric representation than the input column, so inspect types before passing them to another package, especially for very large totals.
+
+Source: [DuckDB R client](https://duckdb.org/docs/stable/clients/r).
+:::
+
+## R can keep computation outside RAM
+
+| Tool | Role | Main boundary |
+|---|---|---|
+| `data.table` | Efficient local data manipulation | Usually in memory |
+| `arrow` | Query file datasets with dplyr verbs | Supported operations and result size |
+| `DBI` + `dbplyr` | Send queries to a database | Backend SQL support |
+| `sparklyr` | Work with Spark from R | Cluster setup and data movement |
+
+::: {.notes}
+R itself does not impose one universal data-processing model. Ordinary data frames normally reside in the R process, while these tools offer different execution paths. data.table improves the efficiency of local operations but does not automatically turn a table into a distributed dataset. dbplyr translates supported dplyr expressions into database SQL. Its collect method retrieves results locally, while show_query helps inspect the generated SQL. sparklyr exposes Spark through R interfaces. A remote backend can still return an answer too large for the R session, and backend-specific functions may require different syntax.
+
+Sources: [data.table introduction](https://rdatatable.gitlab.io/data.table/articles/datatable-intro.html), [dbplyr introduction](https://dbplyr.tidyverse.org/articles/dbplyr.html), and [sparklyr](https://spark.posit.co/).
+:::
+
+## R with Arrow: collect at the end
+
+```r
+library(arrow)
+library(dplyr)
+
+result <- open_dataset("sales.parquet") |>
+  filter(sale_date >= as.Date("2025-01-01"),
+         sale_date < as.Date("2026-01-01")) |>
+  group_by(region) |>
+  summarise(revenue_cents = sum(amount_cents)) |>
+  arrange(region) |>
+  collect()
+```
+
+::: {.notes}
+open_dataset creates a reference to the data rather than loading every record into an R data frame. It can also point to a directory of compatible files. The dplyr operations describe a query that Arrow executes when collect requests the result. The regional summary then becomes local. Backend support matters: arbitrary R functions cannot necessarily run inside an Arrow dataset query, and unsupported expressions may require rewriting or deliberate collection of a sufficiently small subset. Arrow is distinct from Parquet: this example uses Arrow’s dataset and computation libraries to read a Parquet storage file.
+
+Source: [Arrow R datasets](https://arrow.apache.org/docs/r/articles/dataset.html).
+:::
+
+## Python also has several execution paths
+
+| Tool | Role | Main boundary |
+|---|---|---|
+| `pandas` | Local data frames and chunked reads | Working memory |
+| `polars` | Optimized lazy queries and streaming | Plan and operation support |
+| `duckdb` | SQL analytics over files | One-machine resources |
+| `dask` | Partitioned Python computations | Scheduling and shuffles |
+| `pyspark` | Python interface to Spark | Deployment and transfers |
+
+::: {.notes}
+Python can describe operations that run in compiled libraries, in an embedded database, or on remote workers. Ordinary pandas DataFrames normally reside in memory. Dask partitions work and can use one machine or a cluster, but the complete pandas API is not interchangeable with Dask. PySpark sends supported DataFrame operations to Spark’s engine. Python user-defined functions can add serialization and execution overhead, so prefer engine-native operations when possible. Tool choice should follow the workload rather than language loyalty. Using a Python interface does not mean that all computation runs in a single Python loop.
+
+Sources: [pandas scaling](https://pandas.pydata.org/docs/user_guide/scale.html), [Dask best practices](https://docs.dask.org/en/stable/dataframe-best-practices.html), and [Spark cluster overview](https://spark.apache.org/docs/latest/cluster-overview.html).
+:::
+
+## Python with Polars: a lazy query
+
+```python
+import polars as pl
+from datetime import date
+
+result = (
+    pl.scan_parquet("sales.parquet")
+    .filter(pl.col("sale_date").is_between(
+        date(2025, 1, 1), date(2026, 1, 1), closed="left"))
+    .group_by("region")
+    .agg(pl.col("amount_cents").sum().alias("revenue_cents"))
+    .sort("region")
+    .collect(engine="streaming")
+)
+```
+
+::: {.notes}
+scan_parquet starts a lazy query. The filter uses the same half-open year interval as the SQL examples. group_by and agg form the regional totals, and sort orders the small output. collect with engine streaming requests batched execution. Some operations may need substantial state or fall back to in-memory execution, so the streaming option is not a universal memory guarantee. The final result is still a local Polars DataFrame. Use the query plan to understand what the engine can optimize. Calling read_parquet first would begin from an eager read rather than the lazy scan shown here.
+
+Sources: [Polars lazy API](https://docs.pola.rs/user-guide/concepts/lazy-api/) and [streaming](https://docs.pola.rs/user-guide/concepts/streaming/).
+:::
+
+## Python with pandas: chunked CSV input
+
+```python
+import pandas as pd
+from collections import Counter
+
+totals = Counter()
+for chunk in pd.read_csv("sales.csv", chunksize=100_000,
+                         parse_dates=["sale_date"]):
+    keep = chunk["sale_date"].between(
+        "2025-01-01", "2026-01-01", inclusive="left")
+    partial = chunk.loc[keep].groupby("region")["amount_cents"].sum()
+    totals.update(partial.to_dict())
+
+print(dict(sorted(totals.items())))
+```
+
+::: {.notes}
+This is an alternative for situations where CSV is the available input. chunksize bounds the number of input rows read at once, and the Counter adds partial totals by region. Calling update on this Counter adds numeric amounts rather than replacing earlier amounts. The state stays small here because there are only four regions. It would grow if the group key had millions of distinct values. This example assumes valid nonmissing integer amounts and parseable dates. It still scans the CSV text. The bundled Python script tests this combining logic with a smaller chunk size so several batches actually occur.
+
+Source: [pandas scaling and chunking](https://pandas.pydata.org/docs/user_guide/scale.html).
+:::
+
+## The result must fit somewhere
+
+- `collect()`, `.df()`, and `.compute()` can create local objects.
+- A lazy source does not make an enormous result small.
+- Summarize, select, or sample before collecting.
+- Large outputs can remain in partitioned files or tables.
+
+::: {.notes}
+This is a recurring boundary in scalable analysis. The backend may successfully process terabytes and then fail when the client requests a huge local result. Similar problems occur when a Spark result is collected to the driver or converted to pandas. For a plot, calculate the summary required for the display rather than retrieving every raw event. For another processing stage, write a dataset that the next stage can read. Sampling is useful for exploration when its design matches the question, but it can miss rare events and should not silently replace a complete calculation that the task requires.
+
+Sources: [dbplyr introduction](https://dbplyr.tidyverse.org/articles/dbplyr.html) and [Dask best practices](https://docs.dask.org/en/stable/dataframe-best-practices.html).
+:::
+
+## Big Data modeling has separate limits
+
+- Querying the data is only one part of the workload.
+- Feature matrices and model state also consume memory.
+- Some algorithms support incremental training.
+- Algorithm complexity can dominate input size.
+
+Examples: **SGD**, **MiniBatchKMeans**, **IncrementalPCA**.
+
+::: {.notes}
+An engine can prepare a training dataset without making every modeling algorithm scalable. A dense pairwise-distance computation, for example, grows approximately with the square of the number of observations. Sparse representations, sampling, mini-batches, and different algorithms may be needed. scikit-learn estimators with partial_fit can support incremental learning, but many estimators lack that interface. Mini-batching only helps out-of-core learning when data loading and feature construction are also batched. Likewise, a PyTorch DataLoader over tensors that already contain the entire dataset does not remove the earlier memory requirement. Preprocessing must remain consistent across batches and validation data.
+
+Source: [scikit-learn scaling strategies](https://scikit-learn.org/stable/computing/scaling_strategies.html).
+:::
+
+## Data quality problems scale too
+
+| Problem | Consequence |
+|---|---|
+| Duplicate transaction IDs | Inflated totals |
+| Incompatible units or currencies | Invalid comparisons |
+| Changing schemas | Broken or misleading pipelines |
+| Missing or late events | Incomplete summaries |
+| Repeated join keys | Unexpected row multiplication |
+
+::: {.notes}
+Validation should run at ingestion and after major transformations. Check the expected unit of observation and uniqueness of keys before joining. Record row counts and compare sums before and after operations where preservation is expected. Distinguish a truly missing amount from a genuine zero. A region that changes its reporting software may appear to change sales simply because a field or timestamp changed. Some data-quality checks can run exactly as database queries, while others require sampling and investigation. A pipeline that runs successfully can still produce analytically invalid output.
+:::
+
+## Large samples do not remove bias
+
+- Coverage determines who appears in the data.
+- Confounding can distort associations.
+- Repeated records reduce effective independence.
+- Tiny effects can produce very small p-values.
+
+Report **effect sizes, uncertainty, and practical meaning**.
+
+::: {.notes}
+An enormous archive of app users may still exclude people who do not use the app. Increasing the number of such records does not repair that coverage gap. Many transactions from the same customer or store are correlated, so the number of rows can exaggerate the amount of independent information. Inference may need clustering, hierarchical models, or a design that respects the dependence. With large samples, very small effects can be statistically detectable but unimportant for a decision. Multiple comparisons and exploratory model searches also require care. Big observational datasets do not establish causality by size alone.
+:::
+
+## Aggregation changes the question
+
+- A regional total measures scale.
+- Revenue per store measures something different.
+- Overall trends can hide subgroup differences.
+- Approximate summaries need an accuracy statement.
+
+**The right denominator matters as much as the numerator.**
+
+::: {.notes}
+Return to the running example. A region with more stores may have more revenue even if its typical store performs worse. Revenue per active store, per customer, or per transaction answers different questions. Group composition can also change over time and produce an overall trend that differs from trends within groups. When combining partitions, preserve the sufficient totals and counts needed for a weighted mean. Approximate distinct counts or quantiles can save time and memory, but document that they are estimates and describe the relevant error or validation. Approximation of a computation is different from sampling a population.
+:::
+
+## Leakage and drift can mislead models
+
+- Future information can leak into training features.
+- The same person can appear in training and testing.
+- Preprocessing fitted on all data leaks information.
+- Relationships can change after deployment.
+
+**Validation should reflect the intended prediction setting.**
+
+::: {.notes}
+For a future-sales prediction task, features must contain only information available at prediction time. A random row split may put transactions from the same customer into both sets, giving an optimistic evaluation when the intended task involves new customers. Use time-based or group-based splits when the application calls for them. Fit scaling, imputation, and category learning on training data, then apply those fitted rules to held-out data. Drift includes changes in input distributions, outcome rates, or the relationship between features and outcomes. Monitor both data and performance using a comparison that reflects the application.
+:::
+
+## Access, cost, and reproducibility
+
+- Limit access to sensitive fields.
+- Track data sources and transformation versions.
+- Save schema and environment information.
+- Monitor scans, storage, transfers, and temporary disk.
+- Plan retention and cleanup.
+
+::: {.notes}
+Distributed systems can create additional copies in worker storage, caches, logs, and intermediate outputs. Governance needs to cover those locations as well as the main dataset. Capture enough provenance to connect a report to its source snapshot, code, configuration, and package environment. A random seed alone does not guarantee reproducibility when parallel operations or data snapshots change. Cost can come from scanned bytes, compute time, object requests, and network transfers. Temporary spill files also need storage and cleanup. These are design considerations for a sustainable workflow rather than reasons to collect data without a clear purpose.
+:::
+
+## Choosing a starting point
+
+| Situation | Reasonable starting point |
+|---|---|
+| Data and intermediates fit comfortably in RAM | pandas or data.table |
+| Repeated SQL summaries over local files | DuckDB + Parquet |
+| File queries using data-frame expressions | Arrow or lazy Polars |
+| Data already lives in a database | Query through DBI/dbplyr or Python |
+| Work requires several machines | Spark or Dask |
+| Answers must update as events arrive | A streaming engine |
+
+::: {.notes}
+This table is guidance, not a benchmark ranking or an exclusive mapping. DuckDB can work with remote files, and Spark or Dask can also run locally. Data locality, team experience, concurrency, required functions, and operational support affect the decision. Benchmark a representative workload rather than a trivial head or count. Measure wall-clock time, peak memory, disk or network traffic, and cost, then check that the outputs agree. A familiar, well-supported engine that meets the requirements is often the right choice even when another tool wins a narrow benchmark.
+:::
+
+## Main takeaways
+
+- Big Data is relative to a workload and its resources.
+- Reading less often matters more than adding machines.
+- Parquet stores data efficiently for analytical access.
+- Engines execute the work that R or Python describes.
+- Sound analysis still requires sound data and validation.
+
+::: {.notes}
+End by revisiting the regional revenue question. We only needed a few columns, one year, and a small grouped result. Efficient storage and an appropriate engine can keep most raw data outside the analysis session. When the workload exceeds one machine, distribution becomes another option with its own costs. Separate the engineering achievement of completing a computation from the analytical achievement of producing a useful, defensible answer. The bundled examples are available for an instructor demonstration, and the following references support further reading and adaptation.
+:::
+
+## References: storage and local processing {.references}
+
+- [Apache Parquet: overview and format](https://parquet.apache.org/docs/overview/)
+- [DuckDB: querying Parquet](https://duckdb.org/docs/stable/data/parquet/overview)
+- [DuckDB: larger-than-memory workloads](https://duckdb.org/docs/stable/guides/performance/how_to_tune_workloads)
+- [DuckDB: Python](https://duckdb.org/docs/stable/clients/python/overview) and [R](https://duckdb.org/docs/stable/clients/r) clients
+- [Apache Arrow: R datasets](https://arrow.apache.org/docs/r/articles/dataset.html)
+- [Polars: lazy API](https://docs.pola.rs/user-guide/concepts/lazy-api/) and [streaming](https://docs.pola.rs/user-guide/concepts/streaming/)
+
+::: {.notes}
+These links point to official project documentation. Tool behavior can change between versions, so use the documentation that matches the installed package. The lecture avoids version-specific performance claims. Parquet’s documentation explains the storage format, while engine documentation explains how readers make use of it. For an instructor walkthrough, start with the tiny bundled fixture and verify the shared four-row answer before adapting the queries to a larger dataset. Documentation links were checked while preparing the lecture on November 25, 2026.
+:::
+
+## References: language tools and scale {.references}
+
+- [pandas: scaling to large datasets](https://pandas.pydata.org/docs/user_guide/scale.html)
+- [data.table: introduction](https://rdatatable.gitlab.io/data.table/articles/datatable-intro.html)
+- [dbplyr: database queries from R](https://dbplyr.tidyverse.org/articles/dbplyr.html)
+- [sparklyr: R interface to Spark](https://spark.posit.co/)
+- [Spark: clusters](https://spark.apache.org/docs/latest/cluster-overview.html) and [streaming](https://spark.apache.org/docs/latest/streaming/index.html)
+- [Dask: DataFrame best practices](https://docs.dask.org/en/stable/dataframe-best-practices.html)
+- [scikit-learn: scaling strategies](https://scikit-learn.org/stable/computing/scaling_strategies.html)
+
+::: {.notes}
+The pandas and Dask guidance discuss working-set size and the cost of moving data. dbplyr and sparklyr illustrate how familiar R syntax can describe work performed by another engine. scikit-learn documents which estimators support incremental learning. For presentation controls and speaker notes, consult the official Quarto guide at https://quarto.org/docs/presentations/revealjs/presenting.html. The slide source uses standard fenced notes and separate SCSS styling. All code blocks are display-only, so rendering does not require the R and Python analysis packages.
+:::
