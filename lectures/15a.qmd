@@ -238,7 +238,7 @@ install.packages("lobstr")
 install.packages("bench")
 install.packages("future")
 install.packages("future.apply")
-
+install.packages("profvis")
 
 
 Sys.setenv(ARROW_WITH_ZSTD = "ON")

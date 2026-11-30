@@ -169,3 +169,6 @@ par_res <- future_lapply(1:100, par_fun, future.seed = TRUE)
 toc()
 
 plan(sequential)
+
+
+profvis::profvis(arrow_open(2))
