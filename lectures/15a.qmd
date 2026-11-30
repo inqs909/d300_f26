@@ -221,7 +221,34 @@ There is an assumption that the batches are independent of each other, meaning o
 Some processes use up multiple cores when specified. `Scikit-Learn` and `Polars` are examples that automatically batch the data and utilize multiple cores.
 
 
+# R Example
 
+## Complete SRT
+
+## R Example
+
+[File Download](https://github.com/inqs909/d300_f26/blob/main/lectures/files/arrow.R)
+
+Need to install:
+
+```r
+install.packages("tidyverse")
+install.packages("tictoc")
+install.packages("lobstr")
+install.packages("bench")
+install.packages("future")
+install.packages("future.apply")
+
+
+
+Sys.setenv(ARROW_WITH_ZSTD = "ON")
+
+install.packages(
+  "arrow",
+  repos = "https://cloud.r-project.org",
+  type = "source"
+)
+```
 
 # Resources
 
