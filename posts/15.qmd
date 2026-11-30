@@ -1,0 +1,14 @@
+---
+title: "Week 15: Big Data"
+date: 11-30-26
+description: This week we will look at how to connect databases with R and Python.
+editor: source
+---
+
+
+## Resources
+
+| Lecture | Slides                   |
+|---------|--------------------------|
+| 1       | [Slides](../lectures/15a) |
+
