@@ -29,11 +29,16 @@ draft: true
 
 ## What is Big Data?
 
-**Big Data exceeds the practical limits of a conventional workflow.**
+Any Data/Analysis that exceed the practical limits of a conventional workflow.
 
-- The limits may involve memory, time, cost, or complexity.
-- “Big” depends on the task and available hardware.
-- There is no universal row-count or file-size threshold.
+
+::: {.fragment}
+
+The limits may involve memory, time, cost, or complexity.
+
+:::
+
+
 
 ::: {.notes}
 Treat this as a working definition rather than a fixed numerical standard. A laptop processing a large text archive faces different limits from a server computing a few summary statistics. The same table can be manageable for a count but expensive for repeated sorting, a many-to-many join, or a model that constructs pairwise distances. A practical assessment includes the size of the raw input, the size of intermediate results, and the deadline for producing an answer. Big Data is therefore a property of a workload in context, not just a file.
@@ -41,13 +46,13 @@ Treat this as a working definition rather than a fixed numerical standard. A lap
 
 ## The five Vs
 
-| Dimension | Meaning | Example |
-|---|---|---|
-| **Volume** | Amount of data | Years of transactions |
-| **Velocity** | Arrival and response speed | Live sensor readings |
-| **Variety** | Different structures | Tables, JSON, images |
-| **Veracity** | Reliability | Missing or duplicated events |
-| **Value** | Usefulness | A decision the data can support |
+| Dimension | Meaning | 
+|---|---|
+| **Volume** | Amount of data |
+| **Velocity** | Arrival and response speed |
+| **Variety** | Different structures | 
+| **Veracity** | Reliability | 
+| **Value** | Usefulness | 
 
 ::: {.notes}
 The Vs are a teaching framework, and different sources use different numbers of Vs. The original three emphasize volume, velocity, and variety. Veracity and value help connect the engineering problem to analysis. A system might handle the storage volume but fail to deliver results quickly enough. Another might ingest many formats while combining incompatible definitions. Value asks whether collecting and processing the data serves a concrete purpose. More collection can increase cost and privacy exposure without improving a decision. The dimensions can overlap, so avoid treating them as independent categories.
@@ -106,26 +111,119 @@ These responses often work together. For example, a DuckDB query can read select
 
 # Parquet Files
 
-## Parquet compared with CSV
+## Parquet files
 
-| Feature | CSV | Parquet |
-|---|---|---|
-| Representation | Delimited text records | Binary, column-oriented |
-| Types | Interpreted when reading | Stored in a schema |
-| Compression | Optional file compression | Column encodings and compression |
-| Analytical reads | Often parse much of the text | Read selected column chunks |
-| Manual inspection | Easy with a text editor | Requires a reader |
+A **Parquet** file is an alternative way to store data. It stores data in a hybrid-based storage. Storing data using both rows and columns. This allows for efficient reading of data and analysis of individual columns.
 
-::: {.notes}
-CSV is useful for simple interchange and inspection. Parquet suits repeated analytical reads, particularly when queries use only a subset of columns. A Parquet file contains row groups, with separate column chunks inside each group. Column encodings can exploit repeated or similar values, and compression can reduce storage and transfer. These advantages depend on the data, writer settings, and reader. Avoid promising a fixed compression ratio or speedup. Parquet also supports nested types, though this lecture focuses on rectangular sales data. Updating individual records generally calls for a database or an additional table-management layer.
 
-Sources: [Parquet overview](https://parquet.apache.org/docs/overview/) and [file format](https://parquet.apache.org/docs/file-format/).
+::: {.fragment}
+
+In contrast, **CSV** files store data using only a row-based approach. 
+
 :::
 
 
-# Hadoop
+::: {.fragment}
 
-# Parallel Processing
+Parquet files are designed for computers to work and read data more efficiently than as a human does.
+
+:::
+
+
+## Parquet Files
+
+Generally, parquet files are much smaller than csv files. They achieve this by:
+
+- Compressing the data
+- Encoding the data
+
+# Arrow
+
+## Arrow
+
+**Arrow** is a standardization of how data should be stored in memory. It is written in either C++, Rust, or Javascript. It allows multiple languages, such as R, Python, to access the same file type in a familiar format via C++ bindings, or other languages. 
+
+
+::: {.fragment}
+
+This allows you to analyze, larger-than-memory data sets. Which cannot easily be done in R or Python.
+
+:::
+
+## Arrow
+
+![](img/arrow.png)
+
+## Zero-Copy Operations
+
+Zero-Copy Operations access data stored on a disk without making a copy in Memory. 
+
+
+## Tools using arrow
+
+- Polars
+
+- DuckDB
+
+
+# Batch and Parallel Processing
+
+## Batch Processing
+
+**Batch** processing is the idea of splitting the data into parts, and process the batches at a time. This ensures you have enough memory to process the data. 
+
+## Parallel Processing
+
+**Parallel** processing involves processing multiple data bactches at the same time by utilizing a cpu/gpu multiple cores. This allows us to speed up computtion and save time.
+
+::: {.fragment}
+
+There is an assumption that the batches are independent of each other, meaning one batch does not depend on another batches results.
+
+:::
+
+## Parallel Processing
+
+
+::: {.columns}
+
+::: {.column}
+
+### R
+
+- `parallel`
+
+- `future`
+
+- `furrr`
+
+- `polars`
+
+
+:::
+
+::: {.column}
+
+### Python
+
+- `multiprocessing`
+
+- `concurrent.futures`
+
+- `polars`
+
+:::
+
+:::
+
+## Parallel Processing
+
+Some processes use up multiple cores when specified. `Scikit-Learn` and `Polars` are examples that automatically batch the data and utilize multiple cores.
+
+
+
+
+# Resources
 
 ## References: storage and local processing {.references}
 
